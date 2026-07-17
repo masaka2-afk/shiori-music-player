@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#092d50">
+  <meta name="description" content="安芸灘しおりと楽しむ、とびしま海道の音楽プレイヤー">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="しおり音楽室">
+  <title>しおりちゃんの音楽室</title>
+  <link rel="icon" href="assets/images/shiori-icon.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body class="is-loading">
+  <div class="sea-glow sea-glow-one"></div><div class="sea-glow sea-glow-two"></div>
+  <main class="app-shell">
+    <header class="app-header">
+      <img src="assets/images/akinada-logo.png" alt="安芸灘しおり" class="brand-logo">
+      <div><p class="eyebrow">AKINADA SHIORI MUSIC</p><h1>しおりちゃんの音楽室</h1></div>
+      <button class="icon-button" id="playlistToggle" type="button" aria-label="曲一覧を開く" aria-expanded="false">☷</button>
+    </header>
+
+    <p class="status-message" id="statusMessage" role="status" aria-live="polite">曲データを読み込んでいます…</p>
+
+    <section class="player" aria-label="音楽プレイヤー">
+      <div class="scene" id="scene">
+        <img class="album-art" id="albumArt" src="assets/images/optimized/cover-traveler.webp" alt="現在の曲のジャケット">
+        <div class="album-shade"></div><div class="light-orbit"></div>
+        <div class="record" aria-hidden="true"><div class="record-label"><img src="assets/images/shiori-icon.png" alt=""></div></div>
+        <div class="now-badge"><span class="equalizer" aria-hidden="true"><i></i><i></i><i></i></span><span id="playState">SELECT A SONG</span></div>
+      </div>
+
+      <div class="player-panel">
+        <div class="track-copy">
+          <p id="trackNumber">TRACK -- / --</p>
+          <h2 id="trackTitle">しおりちゃんの音楽室</h2>
+          <p id="trackVersion">曲データを読み込んでいます</p>
+          <p class="track-description" id="trackDescription" hidden></p>
+          <a class="location-link" id="locationLink" href="#" target="_blank" rel="noreferrer" hidden>舞台をDigital Guideで見る</a>
+        </div>
+
+        <div class="seek-wrap">
+          <input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="再生位置" disabled>
+          <div class="times"><span id="currentTime">0:00</span><span id="duration">0:00</span></div>
+        </div>
+
+        <div class="controls">
+          <button class="control utility" id="shuffle" type="button" aria-label="シャッフル" aria-pressed="false" disabled>↝</button>
+          <button class="control" id="previous" type="button" aria-label="前の曲" disabled>◀│</button>
+          <button class="play-button" id="play" type="button" aria-label="再生" disabled><span id="playIcon">▶</span></button>
+          <button class="control" id="next" type="button" aria-label="次の曲" disabled>│▶</button>
+          <button class="control utility" id="repeat" type="button" aria-label="リピート" aria-pressed="false" disabled>↻<small id="repeatOne"></small></button>
+        </div>
+
+        <div class="volume-row">
+          <span aria-hidden="true">🔈</span><input id="volume" type="range" min="0" max="1" value="0.8" step="0.05" aria-label="音量" disabled><span aria-hidden="true">🔊</span>
+        </div>
+        <p class="keyboard-hint">Space 再生／一時停止　← → 5秒シーク</p>
+      </div>
+    </section>
+
+    <aside class="playlist" id="playlist" aria-label="曲一覧">
+      <div class="playlist-heading"><div><p class="eyebrow">PLAYLIST</p><h2 id="playlistTitle">潮風ドライブ</h2></div><span id="playlistSummary">-- songs · -- min</span></div>
+      <ol id="trackList"></ol>
+    </aside>
+    <footer>旅の景色と一緒に、ゆっくり聴いてね ♪</footer>
+  </main>
+  <audio id="audio" preload="metadata"></audio>
+  <noscript><p class="noscript-message">このプレイヤーを使うにはJavaScriptを有効にしてください。</p></noscript>
+  <script src="app.js?v=2" defer></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "しおりちゃんの音楽室",
+  "short_name": "しおり音楽室",
+  "description": "安芸灘しおりと楽しむ、とびしま海道の音楽プレイヤー",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#dff6f6",
+  "theme_color": "#092d50",
+  "orientation": "any",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

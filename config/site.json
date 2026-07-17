@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "siteName": "しおりちゃんの音楽室",
+  "artist": "安芸灘しおり",
+  "catalogPath": "data/tracks.json",
+  "assetBaseUrl": {
+    "audio": "assets/audio/",
+    "covers": "assets/images/optimized/",
+    "coverFallbacks": "assets/images/"
+  },
+  "defaultVolume": 0.8,
+  "storageKey": "shiori-music-player:v1",
+  "serviceWorker": "sw.js"
+}
