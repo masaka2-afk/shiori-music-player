@@ -1,4 +1,4 @@
-const CACHE_NAME = "shiori-music-player-v2";
+const CACHE_NAME = "shiori-music-player-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -9,6 +9,8 @@ const APP_SHELL = [
   "./manifest.webmanifest",
   "./assets/images/shiori-icon.png",
   "./assets/images/akinada-logo.png",
+  "./assets/images/optimized/cover-ran-no-hana.webp",
+  "./assets/images/cover-ran-no-hana.jpeg",
 ];
 
 self.addEventListener("install", (event) => {
