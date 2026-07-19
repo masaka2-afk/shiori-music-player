@@ -52,6 +52,20 @@
   inset:19px;
   border-width:2px;
   box-shadow:0 0 7px rgba(255,255,255,.72);
+  z-index:2;
+  opacity:1;
+  visibility:visible;
+}
+.track-title-row .record.record-inline .record-label img{
+  display:block;
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:50% 50%;
+  opacity:1;
+  visibility:visible;
 }
 .playing .track-title-row .record.record-inline{animation:spin-inline 9s linear infinite}
 @keyframes spin-inline{from{transform:translateY(-50%) rotate(0deg)}to{transform:translateY(-50%) rotate(360deg)}}
