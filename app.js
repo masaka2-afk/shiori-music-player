@@ -140,6 +140,8 @@ function loadTrack(index, shouldPlay = false, { restorePosition = false } = {}) 
   const track = tracks[current];
   audio.src = trackAudioUrl(track);
   audio.load();
+  scene.classList.remove("playing");
+  $("player").classList.remove("playing");
   $("trackNumber").textContent = `TRACK ${String(current + 1).padStart(2, "0")} / ${tracks.length}`;
   $("trackTitle").textContent = track.title;
   $("trackVersion").textContent = `${track.version || "Original"} · ${track.artist || config.artist}`;
@@ -170,6 +172,7 @@ function loadTrack(index, shouldPlay = false, { restorePosition = false } = {}) 
 
 function setPlaying(isPlaying) {
   scene.classList.toggle("playing", isPlaying);
+  $("player").classList.toggle("playing", isPlaying);
   $("playIcon").textContent = isPlaying ? "❚❚" : "▶";
   $("play").setAttribute("aria-label", isPlaying ? "一時停止" : "再生");
   $("playState").textContent = isPlaying ? "NOW PLAYING" : "PAUSED";

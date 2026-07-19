@@ -7,3 +7,11 @@
 @media(max-width:760px){.scene{min-height:390px}.album-art{object-position:var(--art-position,50% 50%)}.record{width:210px;height:210px;left:-42px;bottom:18px}.record-label{inset:66px}}
 .status-message{margin:0 0 14px;padding:9px 13px;border-radius:12px;background:rgba(224,248,248,.78);color:#2c6978;font-size:.76rem;text-align:center;transition:opacity .2s ease}.status-message.ready{background:rgba(224,248,248,.62)}.status-message.playing{color:#07617a}.status-message.warning{background:#fff4d6;color:#815d17}.status-message.error{background:#ffe5e4;color:#9a3838}.is-loading .player,.is-loading .playlist{opacity:.72}.track-description{margin:8px auto 0;max-width:34em;color:#617b86;font-size:.78rem;line-height:1.65}.location-link{display:inline-block;margin-top:8px;color:#087aa5;font-size:.74rem;font-weight:800}.location-link[hidden],.track-description[hidden]{display:none}.keyboard-hint{margin:17px 0 0;color:#8aa0a8;font-size:.66rem;text-align:center}.track:focus-visible,.control:focus-visible,.play-button:focus-visible,.icon-button:focus-visible,.location-link:focus-visible,input:focus-visible{outline:3px solid rgba(8,122,165,.48);outline-offset:3px}.control:disabled,.play-button:disabled,.volume-row input:disabled,.seek-wrap input:disabled{cursor:not-allowed;opacity:.45}.album-art.image-error{opacity:0!important}.noscript-message{max-width:640px;margin:24px auto;padding:18px;border-radius:12px;background:#fff4d6;color:#815d17;text-align:center}
 @media(max-width:760px){.status-message{margin:0 0 10px}.keyboard-hint{margin-top:12px}.track-description{font-size:.74rem}}
+
+/* The record is a compact playback accent beside the current song title. */
+.track-copy h2.track-heading{min-height:2.9em;display:flex;align-items:center;justify-content:center;gap:.65rem}
+.track-heading #trackTitle{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.record.record-inline{position:relative;inset:auto;width:50px;height:50px;flex:0 0 50px;box-shadow:0 8px 18px rgba(0,0,0,.24)}
+.record.record-inline::after{inset:4px}
+.record.record-inline .record-label{inset:13px;border-width:2px}
+@media(max-width:760px){.track-copy h2.track-heading{min-height:auto;gap:.5rem}.record.record-inline{width:44px;height:44px;flex-basis:44px}.record.record-inline .record-label{inset:11px}}
