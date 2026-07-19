@@ -15,3 +15,58 @@
 .record.record-inline::after{inset:4px}
 .record.record-inline .record-label{inset:13px;border-width:2px}
 @media(max-width:760px){.track-copy h2.track-heading{min-height:auto;gap:.5rem}.record.record-inline{width:44px;height:44px;flex-basis:44px}.record.record-inline .record-label{inset:11px}}
+
+/* Fixed playback accent rail: the record stays in one place regardless of title length. */
+.track-title-row{
+  position:relative;
+  min-height:2.9em;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 5.25rem 0 .25rem;
+}
+.track-title-row #trackTitle{
+  min-width:0;
+  max-width:100%;
+  margin:0;
+  display:block;
+  overflow-wrap:anywhere;
+  text-align:center;
+}
+.track-title-row .record.record-inline{
+  position:absolute;
+  top:50%;
+  right:0;
+  inset-inline-start:auto;
+  bottom:auto;
+  width:68px;
+  height:68px;
+  flex:0 0 68px;
+  transform:translateY(-50%);
+  transform-origin:center;
+  z-index:1;
+  box-shadow:0 10px 22px rgba(0,0,0,.22),0 0 0 2px rgba(255,255,255,.28),0 0 12px rgba(110,219,231,.25);
+}
+.track-title-row .record.record-inline::after{inset:5px}
+.track-title-row .record.record-inline .record-label{
+  inset:19px;
+  border-width:2px;
+  box-shadow:0 0 7px rgba(255,255,255,.72);
+}
+.playing .track-title-row .record.record-inline{animation:spin-inline 9s linear infinite}
+@keyframes spin-inline{from{transform:translateY(-50%) rotate(0deg)}to{transform:translateY(-50%) rotate(360deg)}}
+@media(max-width:760px){
+  .track-title-row{
+    min-height:auto;
+    justify-content:center;
+    padding:0 4.45rem 0 .1rem;
+  }
+  .track-title-row #trackTitle{text-align:center}
+  .track-title-row .record.record-inline{
+    width:60px;
+    height:60px;
+    flex-basis:60px;
+  }
+  .track-title-row .record.record-inline .record-label{inset:16px}
+}
+@media(prefers-reduced-motion:reduce){.playing .track-title-row .record.record-inline{animation:none}}
