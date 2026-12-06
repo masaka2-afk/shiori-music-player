@@ -1,6 +1,6 @@
 // Bump this whenever a static image or shell reference changes so an older
 // GitHub Pages/PWA cache cannot keep serving the aqua-only record label.
-const CACHE_NAME = "shiori-music-player-v4";
+const CACHE_NAME = "shiori-music-player-v5";
 const APP_SHELL = [
   "./",
   "./index.html",
