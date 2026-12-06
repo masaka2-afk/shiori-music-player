@@ -1,13 +1,16 @@
 // Bump this whenever a static image or shell reference changes so an older
 // GitHub Pages/PWA cache cannot keep serving the aqua-only record label.
-const CACHE_NAME = "shiori-music-player-v5";
+const CACHE_NAME = "shiori-music-player-v6";
+const CATALOG_PATH = new URL("./data/tracks.json", self.registration.scope).href;
+// A new worker must not precache the previous catalog from the host's CDN.
+const CATALOG_URL = CATALOG_PATH + "?release=emaki-20261206";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./style.css?v=4",
   "./app.js",
   "./config/site.json",
-  "./data/tracks.json",
+  CATALOG_URL,
   "./manifest.webmanifest",
   "./assets/images/shiori-icon.png?v=4",
   "./assets/images/akinada-logo.png",
@@ -26,6 +29,10 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET" || !request.url.startsWith(self.location.origin)) return;
+  if (request.url === CATALOG_PATH) {
+    event.respondWith(caches.match(CATALOG_URL).then((cached) => cached || fetch(CATALOG_URL)));
+    return;
+  }
   const isMedia = request.destination === "audio" || request.destination === "image";
   event.respondWith(
     caches.match(request).then((cached) => {
