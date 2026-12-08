@@ -7,14 +7,16 @@
       "title": "潮風ドライブ",
       "artist": "安芸灘しおり",
       "releaseDate": null,
-      "description": "とびしま海道の景色と一緒に楽しむ、しおりちゃんの音楽室セレクション。"
+      "description": "とびしま海道の景色と一緒に楽しむ、しおりちゃんの音楽室セレクション。",
+      "filterLabel": "安芸灘しおり"
     },
     {
       "id": "chibi-shiori-emaki",
       "title": "ちびしおりちゃんの不思議な絵巻",
       "artist": "安芸灘しおり",
       "releaseDate": null,
-      "description": "ちびしおりちゃんの不思議な絵巻・音学室の公開曲。"
+      "description": "ちびしおりちゃんの不思議な絵巻・音学室の公開曲。",
+      "filterLabel": "不思議な絵巻"
     }
   ],
   "playlists": [
@@ -59,8 +61,15 @@
       "coverFallback": "cover-traveler.jpeg",
       "duration": 225,
       "description": "",
-      "location": { "spotId": "", "name": "", "digitalGuideUrl": "" },
-      "themeColors": ["#b8e2dd", "#397b8c"],
+      "location": {
+        "spotId": "",
+        "name": "",
+        "digitalGuideUrl": ""
+      },
+      "themeColors": [
+        "#b8e2dd",
+        "#397b8c"
+      ],
       "objectPosition": "50% 40%",
       "releaseDate": null,
       "order": 1,
@@ -77,8 +86,15 @@
       "coverFallback": "cover-sunshine.jpeg",
       "duration": 251,
       "description": "",
-      "location": { "spotId": "", "name": "", "digitalGuideUrl": "" },
-      "themeColors": ["#d8ef83", "#23a8d0"],
+      "location": {
+        "spotId": "",
+        "name": "",
+        "digitalGuideUrl": ""
+      },
+      "themeColors": [
+        "#d8ef83",
+        "#23a8d0"
+      ],
       "objectPosition": "52% 44%",
       "releaseDate": null,
       "order": 2,
@@ -95,8 +111,15 @@
       "coverFallback": "cover-sakura.jpeg",
       "duration": 253,
       "description": "",
-      "location": { "spotId": "", "name": "", "digitalGuideUrl": "" },
-      "themeColors": ["#ffd4df", "#72cbd2"],
+      "location": {
+        "spotId": "",
+        "name": "",
+        "digitalGuideUrl": ""
+      },
+      "themeColors": [
+        "#ffd4df",
+        "#72cbd2"
+      ],
       "objectPosition": "50% 43%",
       "releaseDate": null,
       "order": 3,
@@ -113,8 +136,15 @@
       "coverFallback": "cover-spring-guitar.jpeg",
       "duration": 239,
       "description": "",
-      "location": { "spotId": "", "name": "", "digitalGuideUrl": "" },
-      "themeColors": ["#ffbdaf", "#8d6798"],
+      "location": {
+        "spotId": "",
+        "name": "",
+        "digitalGuideUrl": ""
+      },
+      "themeColors": [
+        "#ffbdaf",
+        "#8d6798"
+      ],
       "objectPosition": "50% 42%",
       "releaseDate": null,
       "order": 4,
@@ -131,8 +161,15 @@
       "coverFallback": "cover-underwater.jpeg",
       "duration": 214,
       "description": "",
-      "location": { "spotId": "", "name": "", "digitalGuideUrl": "" },
-      "themeColors": ["#28d0e5", "#034f98"],
+      "location": {
+        "spotId": "",
+        "name": "",
+        "digitalGuideUrl": ""
+      },
+      "themeColors": [
+        "#28d0e5",
+        "#034f98"
+      ],
       "objectPosition": "56% 50%",
       "releaseDate": null,
       "order": 5,
@@ -149,8 +186,15 @@
       "coverFallback": "cover-ran-no-hana.jpeg",
       "duration": 251,
       "description": "",
-      "location": { "spotId": "", "name": "", "digitalGuideUrl": "" },
-      "themeColors": ["#ffe07a", "#188ca0"],
+      "location": {
+        "spotId": "",
+        "name": "",
+        "digitalGuideUrl": ""
+      },
+      "themeColors": [
+        "#ffe07a",
+        "#188ca0"
+      ],
       "objectPosition": "55% 50%",
       "releaseDate": null,
       "order": 6,
@@ -167,8 +211,15 @@
       "coverFallback": "cover-starry-bridge.jpeg",
       "duration": 209,
       "description": "",
-      "location": { "spotId": "", "name": "", "digitalGuideUrl": "" },
-      "themeColors": ["#415d9d", "#071b42"],
+      "location": {
+        "spotId": "",
+        "name": "",
+        "digitalGuideUrl": ""
+      },
+      "themeColors": [
+        "#415d9d",
+        "#071b42"
+      ],
       "objectPosition": "50% 44%",
       "releaseDate": null,
       "order": 7,
@@ -185,8 +236,15 @@
       "coverFallback": "cover-future-light.jpeg",
       "duration": 256,
       "description": "",
-      "location": { "spotId": "", "name": "", "digitalGuideUrl": "" },
-      "themeColors": ["#ffb9af", "#32477d"],
+      "location": {
+        "spotId": "",
+        "name": "",
+        "digitalGuideUrl": ""
+      },
+      "themeColors": [
+        "#ffb9af",
+        "#32477d"
+      ],
       "objectPosition": "50% 45%",
       "releaseDate": null,
       "order": 8,
@@ -203,8 +261,15 @@
       "coverFallback": "cover-starry-portrait.jpeg",
       "duration": 241,
       "description": "",
-      "location": { "spotId": "", "name": "", "digitalGuideUrl": "" },
-      "themeColors": ["#446c9a", "#061737"],
+      "location": {
+        "spotId": "",
+        "name": "",
+        "digitalGuideUrl": ""
+      },
+      "themeColors": [
+        "#446c9a",
+        "#061737"
+      ],
       "objectPosition": "50% 42%",
       "releaseDate": null,
       "order": 9,
@@ -221,8 +286,15 @@
       "coverFallback": "cover-together.jpeg",
       "duration": 260,
       "description": "",
-      "location": { "spotId": "", "name": "", "digitalGuideUrl": "" },
-      "themeColors": ["#ffd6a5", "#bd6c72"],
+      "location": {
+        "spotId": "",
+        "name": "",
+        "digitalGuideUrl": ""
+      },
+      "themeColors": [
+        "#ffd6a5",
+        "#bd6c72"
+      ],
       "objectPosition": "50% 45%",
       "releaseDate": null,
       "order": 10,
@@ -239,7 +311,10 @@
       "coverFallback": "cover-starry-bridge.jpeg",
       "duration": 208,
       "description": "ちょむと、路地裏の紙芝居",
-      "themeColors": ["#ffd6a5", "#675873"],
+      "themeColors": [
+        "#ffd6a5",
+        "#675873"
+      ],
       "objectPosition": "50% 50%",
       "order": 11,
       "published": true
@@ -255,7 +330,10 @@
       "coverFallback": "cover-starry-bridge.jpeg",
       "duration": 244,
       "description": "こよみの絵本",
-      "themeColors": ["#415d9d", "#071b42"],
+      "themeColors": [
+        "#415d9d",
+        "#071b42"
+      ],
       "objectPosition": "50% 50%",
       "order": 12,
       "published": true
@@ -271,7 +349,10 @@
       "coverFallback": "cover-starry-bridge.jpeg",
       "duration": 205,
       "description": "こよみの時計塔",
-      "themeColors": ["#415d9d", "#071b42"],
+      "themeColors": [
+        "#415d9d",
+        "#071b42"
+      ],
       "objectPosition": "50% 50%",
       "order": 13,
       "published": true
@@ -287,7 +368,10 @@
       "coverFallback": "cover-starry-bridge.jpeg",
       "duration": 194,
       "description": "ちびしおりちゃんの不思議な絵巻",
-      "themeColors": ["#ffd6a5", "#675873"],
+      "themeColors": [
+        "#ffd6a5",
+        "#675873"
+      ],
       "objectPosition": "50% 50%",
       "order": 14,
       "published": true
@@ -303,7 +387,10 @@
       "coverFallback": "cover-starry-bridge.jpeg",
       "duration": 260,
       "description": "ちびしおりちゃんの不思議な絵巻",
-      "themeColors": ["#ffd6a5", "#675873"],
+      "themeColors": [
+        "#ffd6a5",
+        "#675873"
+      ],
       "objectPosition": "50% 50%",
       "order": 15,
       "published": true
@@ -319,7 +406,10 @@
       "coverFallback": "cover-starry-bridge.jpeg",
       "duration": 187,
       "description": "ちびしおりちゃんの不思議な絵巻",
-      "themeColors": ["#ffd6a5", "#675873"],
+      "themeColors": [
+        "#ffd6a5",
+        "#675873"
+      ],
       "objectPosition": "50% 50%",
       "order": 16,
       "published": true
@@ -335,7 +425,10 @@
       "coverFallback": "cover-starry-bridge.jpeg",
       "duration": 206,
       "description": "ちびしおりちゃんの不思議な絵巻",
-      "themeColors": ["#ffd6a5", "#675873"],
+      "themeColors": [
+        "#ffd6a5",
+        "#675873"
+      ],
       "objectPosition": "50% 50%",
       "order": 17,
       "published": true
@@ -351,7 +444,10 @@
       "coverFallback": "cover-starry-bridge.jpeg",
       "duration": 174,
       "description": "ちびしおりちゃんの不思議な絵巻",
-      "themeColors": ["#ffd6a5", "#675873"],
+      "themeColors": [
+        "#ffd6a5",
+        "#675873"
+      ],
       "objectPosition": "50% 50%",
       "order": 18,
       "published": true
@@ -367,7 +463,10 @@
       "coverFallback": "cover-starry-bridge.jpeg",
       "duration": 120,
       "description": "ちびしおりちゃんの不思議な絵巻",
-      "themeColors": ["#ffd6a5", "#675873"],
+      "themeColors": [
+        "#ffd6a5",
+        "#675873"
+      ],
       "objectPosition": "50% 50%",
       "order": 19,
       "published": true
@@ -383,7 +482,10 @@
       "coverFallback": "cover-starry-bridge.jpeg",
       "duration": 60,
       "description": "ちびしおりちゃんの不思議な絵巻",
-      "themeColors": ["#ffd6a5", "#675873"],
+      "themeColors": [
+        "#ffd6a5",
+        "#675873"
+      ],
       "objectPosition": "50% 50%",
       "order": 20,
       "published": true
@@ -399,7 +501,10 @@
       "coverFallback": "cover-starry-bridge.jpeg",
       "duration": 136,
       "description": "ちびしおりちゃんの不思議な絵巻",
-      "themeColors": ["#ffd6a5", "#675873"],
+      "themeColors": [
+        "#ffd6a5",
+        "#675873"
+      ],
       "objectPosition": "50% 50%",
       "order": 21,
       "published": true
@@ -415,7 +520,10 @@
       "coverFallback": "cover-starry-bridge.jpeg",
       "duration": 120,
       "description": "ちびしおりちゃんの不思議な絵巻",
-      "themeColors": ["#ffd6a5", "#675873"],
+      "themeColors": [
+        "#ffd6a5",
+        "#675873"
+      ],
       "objectPosition": "50% 50%",
       "order": 22,
       "published": true

@@ -8,6 +8,40 @@ let config = null;
 let catalog = null;
 let tracks = [];
 let current = 0;
+let albumId = "";
+let pendingPosition = 0;
+
+function visibleIndices() {
+  return tracks.flatMap((track, index) => !albumId || track.albumId === albumId ? [index] : []);
+}
+
+function renderAlbumFilters() {
+  const filters = $("albumFilters");
+  filters.replaceChildren();
+  const albums = (catalog.albums || []).filter((album) => tracks.some((track) => track.albumId === album.id));
+  for (const album of [{id:"",filterLabel:"すべての曲"}, ...albums]) {
+    const button = document.createElement("button");
+    const count = album.id ? tracks.filter((t) => t.albumId === album.id).length : tracks.length;
+    button.type = "button";
+    button.dataset.album = album.id;
+    button.textContent = (album.filterLabel || album.title) + " " + count;
+    button.addEventListener("click", () => {
+      albumId = album.id;
+      updateAlbumSelection();
+      renderCatalogHeading();
+      renderPlaylist();
+      saveState(true);
+    });
+    filters.append(button);
+  }
+  updateAlbumSelection();
+}
+
+function updateAlbumSelection() {
+  $("albumFilters").querySelectorAll("button").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.album === albumId));
+  });
+}
 let shuffle = false;
 let repeatMode = 0; // 0: off, 1: all, 2: one
 let seeking = false;
@@ -56,7 +90,8 @@ function saveState(immediate = false) {
   if (!config || !tracks.length) return;
   const state = {
     trackId: tracks[current]?.id,
-    position: Number.isFinite(audio.currentTime) ? audio.currentTime : 0,
+    position: pendingPosition || (Number.isFinite(audio.currentTime) ? audio.currentTime : 0),
+    albumId,
     volume: audio.volume,
   };
   const write = () => {
@@ -74,7 +109,8 @@ function readState() {
 function renderPlaylist() {
   const list = $("trackList");
   list.replaceChildren();
-  tracks.forEach((track, index) => {
+  visibleIndices().forEach((index, row) => {
+    const track = tracks[index];
     const item = document.createElement("li");
     const button = document.createElement("button");
     button.type = "button";
@@ -85,7 +121,7 @@ function renderPlaylist() {
 
     const number = document.createElement("span");
     number.className = "track-index";
-    number.textContent = index === current && !audio.paused ? "▶" : String(index + 1).padStart(2, "0");
+    number.textContent = index === current && !audio.paused ? "▶" : String(row + 1).padStart(2, "0");
     const copy = document.createElement("span");
     const title = document.createElement("strong");
     title.textContent = track.title;
@@ -103,12 +139,12 @@ function renderPlaylist() {
 }
 
 function renderCatalogHeading() {
-  const playlist = catalog.playlists?.[0];
-  const album = catalog.albums?.find((item) => item.id === tracks[0]?.albumId);
-  const title = playlist?.title || album?.title || "潮風ドライブ";
-  $("playlistTitle").textContent = title;
-  const totalSeconds = tracks.reduce((sum, track) => sum + (Number(track.duration) || 0), 0);
-  $("playlistSummary").textContent = `${tracks.length} songs · ${Math.round(totalSeconds / 60)} min`;
+  const album = catalog.albums?.find((item) => item.id === albumId);
+  const indices = visibleIndices();
+  $("playlistTitle").textContent = album?.filterLabel || album?.title || "すべての曲";
+  const seconds = indices.reduce((sum, index) => sum + (Number(tracks[index].duration) || 0), 0);
+  $("playlistSummary").textContent = `${indices.length} 曲 · 約 ${Math.round(seconds / 60)} 分`;
+  $("queueHint").hidden = !(albumId && tracks[current]?.albumId !== albumId);
 }
 
 function renderTrackDetails(track) {
@@ -134,10 +170,11 @@ function updateMediaSession() {
   });
 }
 
-function loadTrack(index, shouldPlay = false, { restorePosition = false } = {}) {
+function loadTrack(index, shouldPlay = false, { position = 0 } = {}) {
   if (!tracks.length) return;
   current = (index + tracks.length) % tracks.length;
   const track = tracks[current];
+  pendingPosition = position;
   audio.src = trackAudioUrl(track);
   audio.load();
   scene.classList.remove("playing");
@@ -161,12 +198,12 @@ function loadTrack(index, shouldPlay = false, { restorePosition = false } = {}) 
   scene.style.setProperty("--scene-b", track.themeColors?.[1] || "#08779d");
   scene.style.setProperty("--art-position", track.objectPosition || "50% 50%");
   $("duration").textContent = formatTime(track.duration);
-  $("currentTime").textContent = "0:00";
-  $("seek").value = 0;
+  $("currentTime").textContent = formatTime(position);
+  $("seek").value = track.duration ? position / track.duration * 100 : 0;
   updateMediaSession();
+  renderCatalogHeading();
   renderPlaylist();
   saveState(true);
-  if (restorePosition && Number.isFinite(audio.dataset.restorePosition)) audio.dataset.restorePosition = "";
   if (shouldPlay) audio.play().catch(() => setPlaying(false));
 }
 
@@ -186,19 +223,25 @@ function togglePlay() {
 }
 
 function nextTrack() {
-  if (!tracks.length) return;
+  const queue = visibleIndices();
+  if (!queue.length) return;
+  const i = queue.indexOf(current);
   if (shuffle) {
-    let next = current;
-    while (next === current && tracks.length > 1) next = Math.floor(Math.random() * tracks.length);
-    loadTrack(next, true);
-  } else if (current < tracks.length - 1) loadTrack(current + 1, true);
-  else if (repeatMode === 1) loadTrack(0, true);
-  else setPlaying(false);
+    const options = queue.filter((index) => index !== current);
+    loadTrack(options.length ? options[Math.floor(Math.random() * options.length)] : queue[0], true);
+  } else if (i < queue.length - 1) loadTrack(queue[i + 1], true);
+  else if (repeatMode === 1) loadTrack(queue[0], true);
+  else { audio.pause(); setPlaying(false); }
 }
 
 function previousTrack() {
-  if (audio.currentTime > 4) audio.currentTime = 0;
-  else loadTrack(current - 1, true);
+  const queue = visibleIndices();
+  if (!queue.length) return;
+  if (audio.currentTime > 4 && queue.includes(current)) audio.currentTime = 0;
+  else {
+    const i = queue.indexOf(current);
+    loadTrack(i <= 0 ? queue[queue.length - 1] : queue[i - 1], true);
+  }
 }
 
 function seekBy(seconds) {
@@ -239,9 +282,12 @@ function setupEvents() {
   audio.addEventListener("pause", () => setPlaying(false));
   audio.addEventListener("loadedmetadata", () => {
     $("duration").textContent = formatTime(audio.duration || tracks[current]?.duration);
-    const restorePosition = Number(audio.dataset.restorePosition);
-    if (Number.isFinite(restorePosition) && restorePosition > 0 && restorePosition < audio.duration) audio.currentTime = restorePosition;
-    audio.dataset.restorePosition = "";
+    const position = pendingPosition;
+    pendingPosition = 0;
+    if (position > 0 && position < audio.duration) audio.currentTime = position;
+    $("currentTime").textContent = formatTime(audio.currentTime);
+    if (Number.isFinite(audio.duration) && audio.duration > 0) $("seek").value = audio.currentTime / audio.duration * 100;
+    saveState(true);
   });
   audio.addEventListener("timeupdate", () => {
     if (!seeking && audio.duration) $("seek").value = (audio.currentTime / audio.duration) * 100;
@@ -299,22 +345,27 @@ function setupEvents() {
 }
 
 async function registerServiceWorker() {
-  if (!("serviceWorker" in navigator)) return;
+  if (!config.serviceWorker || !("serviceWorker" in navigator)) return;
   try { await navigator.serviceWorker.register(assetUrl(config.serviceWorker || "sw.js", "./")); } catch (error) { console.warn("Service worker registration failed", error); }
 }
 
 async function boot() {
   setupEvents();
   try {
-    const siteResponse = await fetch(new URL("config/site.json", appBase));
-    if (!siteResponse.ok) throw new Error("site config unavailable");
-    config = await siteResponse.json();
-    const catalogResponse = await fetch(new URL(config.catalogPath, appBase));
-    if (!catalogResponse.ok) throw new Error("track catalog unavailable");
-    catalog = await catalogResponse.json();
+    if (typeof SHIORI_PREVIEW !== "undefined") {
+      ({config, catalog} = SHIORI_PREVIEW);
+    } else {
+      const siteResponse = await fetch(new URL("config/site.json", appBase));
+      if (!siteResponse.ok) throw new Error("site config unavailable");
+      config = await siteResponse.json();
+      const catalogUrl = new URL(config.catalogPath, appBase);
+      catalogUrl.searchParams.set("release", "album-preview-20261208");
+      const catalogResponse = await fetch(catalogUrl);
+      if (!catalogResponse.ok) throw new Error("track catalog unavailable");
+      catalog = await catalogResponse.json();
+    }
     tracks = (catalog.tracks || []).filter((track) => track.published !== false).sort((a, b) => (a.order || 0) - (b.order || 0));
     if (!tracks.length) throw new Error("no published tracks");
-    renderCatalogHeading();
     const saved = readState();
     const requestedId = new URLSearchParams(window.location.search).get("track");
     const requestedIndex = requestedId ? tracks.findIndex((track) => track.id === requestedId) : -1;
@@ -322,8 +373,15 @@ async function boot() {
     const initialIndex = requestedIndex >= 0 ? requestedIndex : (savedIndex >= 0 ? savedIndex : 0);
     audio.volume = Number.isFinite(Number(saved.volume)) ? Math.min(1, Math.max(0, Number(saved.volume))) : Number(config.defaultVolume ?? 0.8);
     $("volume").value = audio.volume;
-    audio.dataset.restorePosition = requestedIndex >= 0 ? "" : String(Number(saved.position) || 0);
-    loadTrack(initialIndex, false, { restorePosition: true });
+    albumId = (catalog.albums || []).some((a) => a.id === saved.albumId) &&
+      tracks.some((t) => t.albumId === saved.albumId) ? saved.albumId : "";
+    if (requestedIndex >= 0 && albumId && tracks[initialIndex].albumId !== albumId) {
+      const targetAlbum = tracks[initialIndex].albumId;
+      albumId = (catalog.albums || []).some((a) => a.id === targetAlbum) ? targetAlbum : "";
+    }
+    renderAlbumFilters();
+    const position = requestedIndex < 0 && savedIndex >= 0 ? Math.max(0, Number(saved.position) || 0) : 0;
+    loadTrack(initialIndex, false, { position: Number.isFinite(position) ? position : 0 });
     setControlsEnabled(true);
     document.body.classList.remove("is-loading");
     setStatus(requestedIndex >= 0 ? `「${tracks[initialIndex].title}」を開きました。再生ボタンで開始できます。` : "再生ボタンで音楽を始められます。", "ready");
@@ -336,3 +394,4 @@ async function boot() {
 }
 
 boot();
+

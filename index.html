@@ -12,7 +12,7 @@
   <link rel="icon" href="./assets/images/shiori-icon.png?v=4">
   <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=album-preview-20261208">
 </head>
 <body class="is-loading">
   <div class="sea-glow sea-glow-one"></div><div class="sea-glow sea-glow-two"></div>
@@ -23,6 +23,7 @@
       <button class="icon-button" id="playlistToggle" type="button" aria-label="曲一覧を開く" aria-expanded="false">☷</button>
     </header>
 
+    <div class="album-filters" id="albumFilters" role="group" aria-label="アルバムで曲を絞り込む"></div>
     <p class="status-message" id="statusMessage" role="status" aria-live="polite">曲データを読み込んでいます…</p>
 
     <section class="player" id="player" aria-label="音楽プレイヤー">
@@ -66,12 +67,14 @@
 
     <aside class="playlist" id="playlist" aria-label="曲一覧">
       <div class="playlist-heading"><div><p class="eyebrow">PLAYLIST</p><h2 id="playlistTitle">潮風ドライブ</h2></div><span id="playlistSummary">-- songs · -- min</span></div>
+      <p id="queueHint" class="queue-hint" hidden>いまの曲はそのまま。次の曲から、この一覧で再生します。</p>
       <ol id="trackList"></ol>
     </aside>
     <footer>旅の景色と一緒に、ゆっくり聴いてね ♪</footer>
   </main>
   <audio id="audio" preload="metadata"></audio>
   <noscript><p class="noscript-message">このプレイヤーを使うにはJavaScriptを有効にしてください。</p></noscript>
-  <script src="app.js?v=3" defer></script>
+  <script src="app.js?v=album-preview-20261208" defer></script>
 </body>
 </html>
+

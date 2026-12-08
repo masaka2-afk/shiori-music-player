@@ -84,3 +84,12 @@
   .track-title-row .record.record-inline .record-label{inset:16px}
 }
 @media(prefers-reduced-motion:reduce){.playing .track-title-row .record.record-inline{animation:none}}
+
+
+.album-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.album-filters button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 13px;border:1px solid #9ccbd5;border-radius:999px;background:#fff;color:var(--navy);font-weight:750;font-size:.875rem;cursor:pointer}
+.album-filters button[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.album-filters button:focus-visible{outline:3px solid #087aa5;outline-offset:3px}
+.queue-hint{margin:.15rem 0 .65rem;padding:.55rem .75rem;border-radius:9px;background:#edf7fa;color:var(--navy);font-size:.875rem}
+.preview-label{display:inline-block;margin-top:5px;padding:2px 8px;border-radius:999px;background:#e7f4fa;color:#145373;font-size:.72rem;font-weight:700}
+@media(max-width:430px){.album-filters{gap:5px}.album-filters button{padding-inline:8px;font-size:.8125rem}}

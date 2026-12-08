@@ -1,14 +1,14 @@
 // Bump this whenever a static image or shell reference changes so an older
 // GitHub Pages/PWA cache cannot keep serving the aqua-only record label.
-const CACHE_NAME = "shiori-music-player-v6";
+const CACHE_NAME = "shiori-music-player-v7-albums";
 const CATALOG_PATH = new URL("./data/tracks.json", self.registration.scope).href;
 // A new worker must not precache the previous catalog from the host's CDN.
-const CATALOG_URL = CATALOG_PATH + "?release=emaki-20261206";
+const CATALOG_URL = CATALOG_PATH + "?release=album-preview-20261208";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./style.css?v=4",
-  "./app.js",
+  "./style.css?v=album-preview-20261208",
+  "./app.js?v=album-preview-20261208",
   "./config/site.json",
   CATALOG_URL,
   "./manifest.webmanifest",
@@ -23,7 +23,7 @@ self.addEventListener("install", (event) => {
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))).then(() => self.clients.claim()));
+  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key.startsWith("shiori-music-player-") && key !== CACHE_NAME).map((key) => caches.delete(key)))).then(() => self.clients.claim()));
 });
 
 self.addEventListener("fetch", (event) => {
@@ -47,3 +47,4 @@ self.addEventListener("fetch", (event) => {
     })
   );
 });
+
