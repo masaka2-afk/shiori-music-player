@@ -16,7 +16,34 @@
       "artist": "安芸灘しおり",
       "releaseDate": null,
       "description": "ちびしおりちゃんの不思議な絵巻・音学室の公開曲。",
-      "filterLabel": "不思議な絵巻"
+      "filterLabel": "不思議な絵巻1",
+      "illustrated": true,
+      "alias": "1"
+    },
+    {
+      "id": "chibi-shiori-emaki-2",
+      "title": "ちびしおりの不思議な絵巻2",
+      "artist": "安芸灘しおり",
+      "releaseDate": null,
+      "description": "ぷく丸の海から、つむじの空、ぽん吉と歩いた港、こよみの時計塔へ。",
+      "filterLabel": "不思議な絵巻2",
+      "illustrated": true,
+      "alias": "2",
+      "trackIds": [
+        "emaki-pukupuku",
+        "emaki-ohayo",
+        "emaki-puku-instrumental",
+        "emaki-ton-ton-tsuki-made",
+        "emaki-tsumuji-stage",
+        "emaki-akai-muffler",
+        "emaki-ramune-pier",
+        "emaki-rain-sofa",
+        "emaki-momiji",
+        "emaki-starry-night",
+        "emaki-wind-manimani",
+        "emaki-last-bell-first-light",
+        "emaki-yoru-no-tsuzuki"
+      ]
     }
   ],
   "playlists": [
@@ -45,7 +72,12 @@
         "emaki-starry-night",
         "emaki-stage-20",
         "emaki-momiji",
-        "emaki-ramune-pier"
+        "emaki-ramune-pier",
+        "emaki-pukupuku",
+        "emaki-ohayo",
+        "emaki-puku-instrumental",
+        "emaki-ton-ton-tsuki-made",
+        "emaki-tsumuji-stage"
       ]
     }
   ],
@@ -334,7 +366,7 @@
         "#415d9d",
         "#071b42"
       ],
-      "objectPosition": "50% 50%",
+      "objectPosition": "50% 23%",
       "order": 12,
       "published": true
     },
@@ -345,7 +377,7 @@
       "artist": "安芸灘しおり",
       "albumId": "chibi-shiori-emaki",
       "audio": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/bgm/last-bell-first-light.mp3",
-      "cover": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/picturebooks/koyomi/cover.webp",
+      "cover": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/clock-town.webp",
       "coverFallback": "cover-starry-bridge.jpeg",
       "duration": 205,
       "description": "こよみの時計塔",
@@ -353,7 +385,7 @@
         "#415d9d",
         "#071b42"
       ],
-      "objectPosition": "50% 50%",
+      "objectPosition": "84% 50%",
       "order": 13,
       "published": true
     },
@@ -364,15 +396,15 @@
       "artist": "安芸灘しおり",
       "albumId": "chibi-shiori-emaki",
       "audio": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/bgm/akai-muffler.mp3",
-      "cover": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/music-room/listening-room.webp",
+      "cover": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/music-room/friendship.webp",
       "coverFallback": "cover-starry-bridge.jpeg",
       "duration": 194,
-      "description": "ちびしおりちゃんの不思議な絵巻",
+      "description": "ぽん吉の忘れもの",
       "themeColors": [
         "#ffd6a5",
         "#675873"
       ],
-      "objectPosition": "50% 50%",
+      "objectPosition": "44% 50%",
       "order": 14,
       "published": true
     },
@@ -402,15 +434,15 @@
       "artist": "安芸灘しおり",
       "albumId": "chibi-shiori-emaki",
       "audio": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/bgm/wind-manimani.mp3",
-      "cover": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/music-room/listening-room.webp",
+      "cover": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/music-room/koi-day.webp",
       "coverFallback": "cover-starry-bridge.jpeg",
       "duration": 187,
-      "description": "ちびしおりちゃんの不思議な絵巻",
+      "description": "青空を泳ぐ鯉のぼり",
       "themeColors": [
         "#ffd6a5",
         "#675873"
       ],
-      "objectPosition": "50% 50%",
+      "objectPosition": "29% 50%",
       "order": 16,
       "published": true
     },
@@ -421,10 +453,10 @@
       "artist": "安芸灘しおり",
       "albumId": "chibi-shiori-emaki",
       "audio": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/bgm/rain-sofa.mp3",
-      "cover": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/music-room/listening-room.webp",
+      "cover": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/hydrangea-forest.webp",
       "coverFallback": "cover-starry-bridge.jpeg",
       "duration": 206,
-      "description": "ちびしおりちゃんの不思議な絵巻",
+      "description": "雨の紫陽花の森",
       "themeColors": [
         "#ffd6a5",
         "#675873"
@@ -459,15 +491,15 @@
       "artist": "安芸灘しおり",
       "albumId": "chibi-shiori-emaki",
       "audio": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/bgm/starry-night.mp3",
-      "cover": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/music-room/listening-room.webp",
+      "cover": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/music-room/koi-night.webp",
       "coverFallback": "cover-starry-bridge.jpeg",
       "duration": 120,
-      "description": "ちびしおりちゃんの不思議な絵巻",
+      "description": "つむじと月夜の鯉のぼり",
       "themeColors": [
         "#ffd6a5",
         "#675873"
       ],
-      "objectPosition": "50% 50%",
+      "objectPosition": "34% 50%",
       "order": 19,
       "published": true
     },
@@ -497,10 +529,10 @@
       "artist": "安芸灘しおり",
       "albumId": "chibi-shiori-emaki",
       "audio": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/bgm/momiji.mp3",
-      "cover": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/music-room/listening-room.webp",
+      "cover": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/sunset-harbor.webp",
       "coverFallback": "cover-starry-bridge.jpeg",
       "duration": 136,
-      "description": "ちびしおりちゃんの不思議な絵巻",
+      "description": "夕暮れの港町",
       "themeColors": [
         "#ffd6a5",
         "#675873"
@@ -516,16 +548,111 @@
       "artist": "安芸灘しおり",
       "albumId": "chibi-shiori-emaki",
       "audio": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/bgm/ramune-pier.mp3",
-      "cover": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/music-room/listening-room.webp",
+      "cover": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/harbor.webp",
       "coverFallback": "cover-starry-bridge.jpeg",
       "duration": 120,
-      "description": "ちびしおりちゃんの不思議な絵巻",
+      "description": "三之瀬の港",
       "themeColors": [
         "#ffd6a5",
         "#675873"
       ],
-      "objectPosition": "50% 50%",
+      "objectPosition": "44% 50%",
       "order": 22,
+      "published": true
+    },
+    {
+      "id": "emaki-pukupuku",
+      "title": "ぷくぷくぷく丸♪",
+      "version": "ぷく丸のうた",
+      "artist": "安芸灘しおり",
+      "albumId": "chibi-shiori-emaki-2",
+      "audio": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/bgm/pukupuku.mp3",
+      "cover": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/exhibition/pukumaru-duet.webp",
+      "coverFallback": "cover-starry-bridge.jpeg",
+      "duration": 184,
+      "description": "しおりちゃんとぷく丸の音楽会",
+      "themeColors": [
+        "#86deef",
+        "#164a71"
+      ],
+      "objectPosition": "46% 50%",
+      "order": 23,
+      "published": true
+    },
+    {
+      "id": "emaki-ohayo",
+      "title": "おはようの おれいに",
+      "version": "ぷく丸の絵本",
+      "artist": "安芸灘しおり",
+      "albumId": "chibi-shiori-emaki-2",
+      "audio": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/bgm/ohayo.mp3",
+      "cover": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/music-room/ohayo-preview.jpg",
+      "coverFallback": "cover-starry-bridge.jpeg",
+      "duration": 210,
+      "description": "ぷく丸と、海の底の小さな鐘",
+      "themeColors": [
+        "#8edbe7",
+        "#0f3d67"
+      ],
+      "objectPosition": "50% 37%",
+      "order": 24,
+      "published": true
+    },
+    {
+      "id": "emaki-puku-instrumental",
+      "title": "ぷく丸ステージBGM〈インスト〉",
+      "version": "ぷく丸の海",
+      "artist": "安芸灘しおり",
+      "albumId": "chibi-shiori-emaki-2",
+      "audio": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/bgm/puku-instrumental.mp3",
+      "cover": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/exhibition/pukumaru.webp",
+      "coverFallback": "cover-starry-bridge.jpeg",
+      "duration": 156,
+      "description": "星砂の光をたどって、青い洞窟へ。",
+      "themeColors": [
+        "#87dce8",
+        "#245589"
+      ],
+      "objectPosition": "59% 50%",
+      "order": 25,
+      "published": true
+    },
+    {
+      "id": "emaki-ton-ton-tsuki-made",
+      "title": "とん、とん、月まで🌙",
+      "version": "つむじの絵本",
+      "artist": "安芸灘しおり",
+      "albumId": "chibi-shiori-emaki-2",
+      "audio": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/bgm/ton-ton-tsuki-made.mp3",
+      "cover": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/music-room/sisters.webp",
+      "coverFallback": "cover-starry-bridge.jpeg",
+      "duration": 212,
+      "description": "月明かりの下で、鯉のぼりに絵を描こう。",
+      "themeColors": [
+        "#f5c894",
+        "#3f477d"
+      ],
+      "objectPosition": "65% 50%",
+      "order": 26,
+      "published": true
+    },
+    {
+      "id": "emaki-tsumuji-stage",
+      "title": "つむじ　ステージ",
+      "version": "つむじと雲の道",
+      "artist": "安芸灘しおり",
+      "albumId": "chibi-shiori-emaki-2",
+      "audio": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/bgm/tsumuji-stage.mp3",
+      "cover": "https://chibi-shiori-ponkichi.masaka2sand-ocn-ne-jp.chatgpt.site/assets/music-room/sewing.webp",
+      "coverFallback": "cover-starry-bridge.jpeg",
+      "duration": 193,
+      "description": "虹色の糸で、ふわふわの雲をひと針ずつ。",
+      "themeColors": [
+        "#c9e6fd",
+        "#63699b"
+      ],
+      "objectPosition": "34% 50%",
+      "order": 27,
       "published": true
     }
   ]

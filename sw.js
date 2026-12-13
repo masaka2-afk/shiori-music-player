@@ -1,14 +1,12 @@
-// Bump this whenever a static image or shell reference changes so an older
-// GitHub Pages/PWA cache cannot keep serving the aqua-only record label.
-const CACHE_NAME = "shiori-music-player-v7-albums";
+// Keep this release in sync with the script, stylesheet and catalog URLs.
+const RELEASE = "emaki2-20261213";
+const CACHE_NAME = "shiori-music-player-" + RELEASE;
 const CATALOG_PATH = new URL("./data/tracks.json", self.registration.scope).href;
 // A new worker must not precache the previous catalog from the host's CDN.
-const CATALOG_URL = CATALOG_PATH + "?release=album-preview-20261208";
+const CATALOG_URL = CATALOG_PATH + "?release=" + RELEASE;
 const APP_SHELL = [
-  "./",
-  "./index.html",
-  "./style.css?v=album-preview-20261208",
-  "./app.js?v=album-preview-20261208",
+  "./style.css?v=" + RELEASE,
+  "./app.js?v=" + RELEASE,
   "./config/site.json",
   CATALOG_URL,
   "./manifest.webmanifest",
@@ -19,7 +17,16 @@ const APP_SHELL = [
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    // Avoid saving an old index from the CDN under the new cache name.
+    const page = await fetch("./index.html?v=" + RELEASE, {cache: "reload"});
+    if (!page.ok) throw new Error("Player shell unavailable");
+    await cache.addAll(APP_SHELL);
+    await cache.put("./index.html", page.clone());
+    await cache.put("./", page);
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", (event) => {
@@ -28,7 +35,7 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const request = event.request;
-  if (request.method !== "GET" || !request.url.startsWith(self.location.origin)) return;
+  if (request.method !== "GET" || !request.url.startsWith(self.registration.scope)) return;
   if (request.url === CATALOG_PATH) {
     event.respondWith(caches.match(CATALOG_URL).then((cached) => cached || fetch(CATALOG_URL)));
     return;
@@ -38,12 +45,12 @@ self.addEventListener("fetch", (event) => {
     caches.match(request).then((cached) => {
       if (cached) return cached;
       return fetch(request).then((response) => {
-        if (response.ok && (isMedia || request.mode === "navigate")) {
+        if (response.status === 200 && (isMedia || request.mode === "navigate")) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
         }
         return response;
-      }).catch(() => caches.match("./index.html"));
+      }).catch(() => request.mode === "navigate" ? caches.match("./index.html") : Response.error());
     })
   );
 });

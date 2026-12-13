@@ -11,23 +11,46 @@ let current = 0;
 let albumId = "";
 let pendingPosition = 0;
 
+// A curated album can reuse recordings from another album, in its own order.
+// All queues refer to the same track indices, so resume links and audio stay stable.
+const queues = new Map();
+
+function buildQueues() {
+  const byId = new Map(tracks.map((track, index) => [track.id, index]));
+  queues.set("", tracks.map((_, index) => index));
+  for (const album of catalog.albums || []) {
+    const indices = album.trackIds
+      ? [...new Set(album.trackIds)].filter(id => byId.has(id)).map(id => byId.get(id))
+      : queues.get("").filter(index => tracks[index].albumId === album.id);
+    if (indices.length) queues.set(album.id, indices);
+  }
+}
+
 function visibleIndices() {
-  return tracks.flatMap((track, index) => !albumId || track.albumId === albumId ? [index] : []);
+  return queues.get(albumId);
 }
 
 function renderAlbumFilters() {
   const filters = $("albumFilters");
   filters.replaceChildren();
-  const albums = (catalog.albums || []).filter((album) => tracks.some((track) => track.albumId === album.id));
+  const albums = (catalog.albums || []).filter(album => queues.has(album.id));
   for (const album of [{id:"",filterLabel:"すべての曲"}, ...albums]) {
     const button = document.createElement("button");
-    const count = album.id ? tracks.filter((t) => t.albumId === album.id).length : tracks.length;
+    const count = queues.get(album.id).length;
     button.type = "button";
     button.dataset.album = album.id;
     button.textContent = (album.filterLabel || album.title) + " " + count;
     button.addEventListener("click", () => {
       albumId = album.id;
       updateAlbumSelection();
+      // Show the first jacket on a fresh visit, without interrupting a song in progress.
+      const queue = visibleIndices();
+      if (!queue.includes(current) && audio.paused && !audio.currentTime && !pendingPosition) {
+        loadTrack(queue[0]);
+        setStatus("再生ボタンで音楽を始められます。", "ready");
+        return;
+      }
+      updateMediaSession();
       renderCatalogHeading();
       renderPlaylist();
       saveState(true);
@@ -144,7 +167,10 @@ function renderCatalogHeading() {
   $("playlistTitle").textContent = album?.filterLabel || album?.title || "すべての曲";
   const seconds = indices.reduce((sum, index) => sum + (Number(tracks[index].duration) || 0), 0);
   $("playlistSummary").textContent = `${indices.length} 曲 · 約 ${Math.round(seconds / 60)} 分`;
-  $("queueHint").hidden = !(albumId && tracks[current]?.albumId !== albumId);
+  const row = indices.indexOf(current);
+  $("queueHint").hidden = row >= 0;
+  const number = row < 0 ? current + 1 : row + 1;
+  $("trackNumber").textContent = `TRACK ${String(number).padStart(2, "0")} / ${row < 0 ? tracks.length : indices.length}`;
 }
 
 function renderTrackDetails(track) {
@@ -159,14 +185,15 @@ function renderTrackDetails(track) {
 }
 
 function updateMediaSession() {
-  if (!("mediaSession" in navigator) || !tracks.length) return;
+  if (!("mediaSession" in navigator) || typeof MediaMetadata === "undefined" || !tracks.length) return;
   const track = tracks[current];
   const artwork = trackCoverUrl(track);
+  const activeAlbum = albumId && visibleIndices().includes(current) ? albumId : track.albumId;
   navigator.mediaSession.metadata = new MediaMetadata({
     title: track.title,
     artist: track.artist || config.artist,
-    album: catalog.albums?.find((item) => item.id === track.albumId)?.title || "しおりちゃんの音楽室",
-    artwork: artwork ? [{ src: artwork, type: "image/webp" }] : [],
+    album: catalog.albums?.find((item) => item.id === activeAlbum)?.title || "しおりちゃんの音楽室",
+    artwork: artwork ? [{ src: artwork }] : [],
   });
 }
 
@@ -179,16 +206,18 @@ function loadTrack(index, shouldPlay = false, { position = 0 } = {}) {
   audio.load();
   scene.classList.remove("playing");
   $("player").classList.remove("playing");
-  $("trackNumber").textContent = `TRACK ${String(current + 1).padStart(2, "0")} / ${tracks.length}`;
   $("trackTitle").textContent = track.title;
   $("trackVersion").textContent = `${track.version || "Original"} · ${track.artist || config.artist}`;
   renderTrackDetails(track);
 
   const art = $("albumArt");
+  const album = catalog.albums?.find(item => item.id === track.albumId);
+  scene.classList.toggle("illustrated", !!album?.illustrated);
   currentCoverFallback = trackFallbackCoverUrl(track);
   art.style.opacity = "0";
   window.clearTimeout(artSwapTimer);
   artSwapTimer = window.setTimeout(() => {
+    art.classList.remove("image-error");
     art.src = trackCoverUrl(track);
     art.alt = `${track.title}のジャケット`;
     art.style.objectPosition = track.objectPosition || "50% 50%";
@@ -359,28 +388,37 @@ async function boot() {
       if (!siteResponse.ok) throw new Error("site config unavailable");
       config = await siteResponse.json();
       const catalogUrl = new URL(config.catalogPath, appBase);
-      catalogUrl.searchParams.set("release", "album-preview-20261208");
+      catalogUrl.searchParams.set("release", "emaki2-20261213");
       const catalogResponse = await fetch(catalogUrl);
       if (!catalogResponse.ok) throw new Error("track catalog unavailable");
       catalog = await catalogResponse.json();
     }
     tracks = (catalog.tracks || []).filter((track) => track.published !== false).sort((a, b) => (a.order || 0) - (b.order || 0));
     if (!tracks.length) throw new Error("no published tracks");
+    buildQueues();
     const saved = readState();
-    const requestedId = new URLSearchParams(window.location.search).get("track");
+    const params = new URLSearchParams(window.location.search);
+    const key = params.get("album");
+    const requestedAlbum = key && (catalog.albums || []).find(album =>
+      queues.has(album.id) && (album.id === key || album.alias === key));
+    const requestedId = params.get("track");
     const requestedIndex = requestedId ? tracks.findIndex((track) => track.id === requestedId) : -1;
     const savedIndex = tracks.findIndex((track) => track.id === saved.trackId);
-    const initialIndex = requestedIndex >= 0 ? requestedIndex : (savedIndex >= 0 ? savedIndex : 0);
+    albumId = requestedAlbum?.id || (queues.has(saved.albumId) ? saved.albumId : "");
+    let initialIndex = savedIndex >= 0 ? savedIndex : 0;
+    if (requestedIndex >= 0) {
+      initialIndex = requestedIndex;
+      if (!visibleIndices().includes(initialIndex)) {
+        const primary = tracks[initialIndex].albumId;
+        albumId = queues.get(primary)?.includes(initialIndex) ? primary : "";
+      }
+    } else if (requestedAlbum && !visibleIndices().includes(initialIndex)) {
+      initialIndex = visibleIndices()[0];
+    }
     audio.volume = Number.isFinite(Number(saved.volume)) ? Math.min(1, Math.max(0, Number(saved.volume))) : Number(config.defaultVolume ?? 0.8);
     $("volume").value = audio.volume;
-    albumId = (catalog.albums || []).some((a) => a.id === saved.albumId) &&
-      tracks.some((t) => t.albumId === saved.albumId) ? saved.albumId : "";
-    if (requestedIndex >= 0 && albumId && tracks[initialIndex].albumId !== albumId) {
-      const targetAlbum = tracks[initialIndex].albumId;
-      albumId = (catalog.albums || []).some((a) => a.id === targetAlbum) ? targetAlbum : "";
-    }
     renderAlbumFilters();
-    const position = requestedIndex < 0 && savedIndex >= 0 ? Math.max(0, Number(saved.position) || 0) : 0;
+    const position = requestedIndex < 0 && initialIndex === savedIndex ? Math.max(0, Number(saved.position) || 0) : 0;
     loadTrack(initialIndex, false, { position: Number.isFinite(position) ? position : 0 });
     setControlsEnabled(true);
     document.body.classList.remove("is-loading");
